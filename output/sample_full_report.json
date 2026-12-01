@@ -1,0 +1,813 @@
+{
+  "dataset": "sample_full",
+  "generated_on": "2026-12-02",
+  "reconciliation": {
+    "matched": true,
+    "event_count": 16,
+    "mismatches": []
+  },
+  "nodes": [
+    {
+      "node": "N-01",
+      "group": "G-A",
+      "conclusion": "FAIL",
+      "conclusion_cn": "节点不通过（存在失效测量）",
+      "items": [
+        {
+          "item": "压力P1",
+          "last_event_id": "E07",
+          "last_date": "2026-03-25",
+          "reading_kind": "INITIAL",
+          "version": "1",
+          "value": 12.8,
+          "verdict": "FAIL_EXHAUSTED",
+          "accepted": false,
+          "deviation_direction": "HIGH",
+          "baseline_tag": "压力P1@1（锁定批准期内钉住）",
+          "exemption_code": "EX-01",
+          "referenced_event": null
+        },
+        {
+          "item": "绝缘R5",
+          "last_event_id": "E15",
+          "last_date": "2026-03-16",
+          "reading_kind": "INITIAL",
+          "version": "1",
+          "value": 48.5,
+          "verdict": "FAIL_SCOPE",
+          "accepted": false,
+          "deviation_direction": "LOW",
+          "baseline_tag": "绝缘R5@1",
+          "exemption_code": "EX-06",
+          "referenced_event": null
+        }
+      ]
+    },
+    {
+      "node": "N-02",
+      "group": "G-A",
+      "conclusion": "FAIL",
+      "conclusion_cn": "节点不通过（存在失效测量）",
+      "items": [
+        {
+          "item": "温度T2",
+          "last_event_id": "E11",
+          "last_date": "2026-03-25",
+          "reading_kind": "INITIAL",
+          "version": "1",
+          "value": 31.4,
+          "verdict": "FAIL_EXPIRED",
+          "accepted": false,
+          "deviation_direction": "HIGH",
+          "baseline_tag": "温度T2@1",
+          "exemption_code": "EX-03",
+          "referenced_event": null
+        }
+      ]
+    },
+    {
+      "node": "N-03",
+      "group": "G-B",
+      "conclusion": "FAIL",
+      "conclusion_cn": "节点不通过（存在失效测量）",
+      "items": [
+        {
+          "item": "流量F3",
+          "last_event_id": "E14",
+          "last_date": "2026-04-18",
+          "reading_kind": "UPDATE",
+          "version": "2",
+          "value": 109.6,
+          "verdict": "FAIL_STALE_VERSION",
+          "accepted": false,
+          "deviation_direction": "HIGH",
+          "baseline_tag": "流量F3@2（强制修订）",
+          "exemption_code": "EX-04",
+          "referenced_event": null
+        }
+      ]
+    },
+    {
+      "node": "N-04",
+      "group": "G-B",
+      "conclusion": "PASS",
+      "conclusion_cn": "节点通过",
+      "items": [
+        {
+          "item": "振动V4",
+          "last_event_id": "E09",
+          "last_date": "2026-04-05",
+          "reading_kind": "INITIAL",
+          "version": "2",
+          "value": 4.32,
+          "verdict": "PASS",
+          "accepted": true,
+          "deviation_direction": null,
+          "baseline_tag": "振动V4@2",
+          "exemption_code": null,
+          "referenced_event": null
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "event_id": "E01",
+      "node": "N-01",
+      "item": "压力P1",
+      "version": "1",
+      "event_date": "2026-03-10",
+      "reading_kind": "INITIAL",
+      "value": 12.6,
+      "verdict": "EXEMPT",
+      "verdict_cn": "豁免通过",
+      "reasons": [
+        "OUT_OF_RANGE"
+      ],
+      "reasons_cn": [
+        "测量超出基线限"
+      ],
+      "deviation_direction": "HIGH",
+      "used_baseline_version": "1",
+      "baseline_tag": "压力P1@1（锁定批准期内钉住）",
+      "exemption_code": "EX-01",
+      "referenced_event": null,
+      "detail": "豁免 EX-01 有效：节点/测量项/方向均匹配，有效期内，第 1/2 次使用"
+    },
+    {
+      "event_id": "E02",
+      "node": "N-01",
+      "item": "压力P1",
+      "version": "1",
+      "event_date": "2026-03-11",
+      "reading_kind": "REPEAT",
+      "value": 12.6,
+      "verdict": "EXEMPT",
+      "verdict_cn": "豁免通过",
+      "reasons": [
+        "REPEAT_REFERENCED",
+        "OUT_OF_RANGE"
+      ],
+      "reasons_cn": [
+        "重复读，引用原测量结果",
+        "测量超出基线限"
+      ],
+      "deviation_direction": "HIGH",
+      "used_baseline_version": "1",
+      "baseline_tag": "压力P1@1（锁定批准期内钉住）",
+      "exemption_code": "EX-01",
+      "referenced_event": "E01",
+      "detail": "重复读沿用原测量 E01 的结论（豁免通过），不重复占用豁免"
+    },
+    {
+      "event_id": "E08",
+      "node": "N-03",
+      "item": "流量F3",
+      "version": "1",
+      "event_date": "2026-03-12",
+      "reading_kind": "INITIAL",
+      "value": 110.6,
+      "verdict": "EXEMPT",
+      "verdict_cn": "豁免通过",
+      "reasons": [
+        "OUT_OF_RANGE"
+      ],
+      "reasons_cn": [
+        "测量超出基线限"
+      ],
+      "deviation_direction": "HIGH",
+      "used_baseline_version": "2",
+      "baseline_tag": "流量F3@2（强制修订覆盖钉住）",
+      "exemption_code": "EX-04",
+      "referenced_event": null,
+      "detail": "豁免 EX-04 有效：节点/测量项/方向均匹配，有效期内，第 1/2 次使用"
+    },
+    {
+      "event_id": "E10",
+      "node": "N-02",
+      "item": "温度T2",
+      "version": "1",
+      "event_date": "2026-03-12",
+      "reading_kind": "INITIAL",
+      "value": 31.2,
+      "verdict": "EXEMPT",
+      "verdict_cn": "豁免通过",
+      "reasons": [
+        "OUT_OF_RANGE"
+      ],
+      "reasons_cn": [
+        "测量超出基线限"
+      ],
+      "deviation_direction": "HIGH",
+      "used_baseline_version": "1",
+      "baseline_tag": "温度T2@1",
+      "exemption_code": "EX-03",
+      "referenced_event": null,
+      "detail": "豁免 EX-03 有效：节点/测量项/方向均匹配，有效期内，第 1/1 次使用"
+    },
+    {
+      "event_id": "E03",
+      "node": "N-01",
+      "item": "压力P1",
+      "version": "2",
+      "event_date": "2026-03-15",
+      "reading_kind": "UPDATE",
+      "value": 12.5,
+      "verdict": "FAIL_STALE_VERSION",
+      "verdict_cn": "不合格·版本过期",
+      "reasons": [
+        "OUT_OF_RANGE",
+        "EXEMPTION_VERSION_STALE"
+      ],
+      "reasons_cn": [
+        "测量超出基线限",
+        "豁免已用于更早版本，不得放过更新测量"
+      ],
+      "deviation_direction": "HIGH",
+      "used_baseline_version": "1",
+      "baseline_tag": "压力P1@1（锁定批准期内钉住）",
+      "exemption_code": "EX-01",
+      "referenced_event": null,
+      "detail": "豁免 EX-01 已用于版本 1，不得再放过更新版本 2"
+    },
+    {
+      "event_id": "E15",
+      "node": "N-01",
+      "item": "绝缘R5",
+      "version": "1",
+      "event_date": "2026-03-16",
+      "reading_kind": "INITIAL",
+      "value": 48.5,
+      "verdict": "FAIL_SCOPE",
+      "verdict_cn": "不合格·超授权范围",
+      "reasons": [
+        "OUT_OF_RANGE",
+        "EXEMPTION_NODE_MISMATCH"
+      ],
+      "reasons_cn": [
+        "测量超出基线限",
+        "豁免授权节点与本节点不符"
+      ],
+      "deviation_direction": "LOW",
+      "used_baseline_version": "1",
+      "baseline_tag": "绝缘R5@1",
+      "exemption_code": "EX-06",
+      "referenced_event": null,
+      "detail": "豁免 EX-06 仅授权节点 N-02"
+    },
+    {
+      "event_id": "E16",
+      "node": "N-04",
+      "item": "振动V4",
+      "version": "1",
+      "event_date": "2026-03-16",
+      "reading_kind": "INITIAL",
+      "value": 5.4,
+      "verdict": "EXEMPT",
+      "verdict_cn": "豁免通过",
+      "reasons": [
+        "OUT_OF_RANGE"
+      ],
+      "reasons_cn": [
+        "测量超出基线限"
+      ],
+      "deviation_direction": "HIGH",
+      "used_baseline_version": "1",
+      "baseline_tag": "振动V4@1（锁定批准期内钉住）",
+      "exemption_code": "EX-05",
+      "referenced_event": null,
+      "detail": "豁免 EX-05 有效：节点/测量项/方向均匹配，有效期内，第 1/1 次使用"
+    },
+    {
+      "event_id": "E04",
+      "node": "N-01",
+      "item": "压力P1",
+      "version": "1",
+      "event_date": "2026-03-18",
+      "reading_kind": "INITIAL",
+      "value": 9.4,
+      "verdict": "FAIL_DIRECTION",
+      "verdict_cn": "不合格·方向错误",
+      "reasons": [
+        "OUT_OF_RANGE",
+        "EXEMPTION_DIRECTION_MISMATCH"
+      ],
+      "reasons_cn": [
+        "测量超出基线限",
+        "豁免授权方向与实际误差方向相反"
+      ],
+      "deviation_direction": "LOW",
+      "used_baseline_version": "1",
+      "baseline_tag": "压力P1@1（锁定批准期内钉住）",
+      "exemption_code": "EX-01",
+      "referenced_event": null,
+      "detail": "豁免 EX-01 授权 正偏差·偏高，本次实际为 负偏差·偏低，方向错误"
+    },
+    {
+      "event_id": "E05",
+      "node": "N-01",
+      "item": "压力P1",
+      "version": "1",
+      "event_date": "2026-03-20",
+      "reading_kind": "INITIAL",
+      "value": 9.6,
+      "verdict": "EXEMPT",
+      "verdict_cn": "豁免通过",
+      "reasons": [
+        "OUT_OF_RANGE"
+      ],
+      "reasons_cn": [
+        "测量超出基线限"
+      ],
+      "deviation_direction": "LOW",
+      "used_baseline_version": "1",
+      "baseline_tag": "压力P1@1（锁定批准期内钉住）",
+      "exemption_code": "EX-02",
+      "referenced_event": null,
+      "detail": "豁免 EX-02 有效：节点/测量项/方向均匹配，有效期内，第 1/1 次使用"
+    },
+    {
+      "event_id": "E06",
+      "node": "N-01",
+      "item": "压力P1",
+      "version": "1",
+      "event_date": "2026-03-22",
+      "reading_kind": "INITIAL",
+      "value": 12.7,
+      "verdict": "EXEMPT",
+      "verdict_cn": "豁免通过",
+      "reasons": [
+        "OUT_OF_RANGE"
+      ],
+      "reasons_cn": [
+        "测量超出基线限"
+      ],
+      "deviation_direction": "HIGH",
+      "used_baseline_version": "1",
+      "baseline_tag": "压力P1@1（锁定批准期内钉住）",
+      "exemption_code": "EX-01",
+      "referenced_event": null,
+      "detail": "豁免 EX-01 有效：节点/测量项/方向均匹配，有效期内，第 2/2 次使用"
+    },
+    {
+      "event_id": "E07",
+      "node": "N-01",
+      "item": "压力P1",
+      "version": "1",
+      "event_date": "2026-03-25",
+      "reading_kind": "INITIAL",
+      "value": 12.8,
+      "verdict": "FAIL_EXHAUSTED",
+      "verdict_cn": "不合格·次数用尽",
+      "reasons": [
+        "OUT_OF_RANGE",
+        "EXEMPTION_EXHAUSTED"
+      ],
+      "reasons_cn": [
+        "测量超出基线限",
+        "豁免剩余次数为零"
+      ],
+      "deviation_direction": "HIGH",
+      "used_baseline_version": "1",
+      "baseline_tag": "压力P1@1（锁定批准期内钉住）",
+      "exemption_code": "EX-01",
+      "referenced_event": null,
+      "detail": "豁免 EX-01 次数上限 2，已使用 2 次"
+    },
+    {
+      "event_id": "E11",
+      "node": "N-02",
+      "item": "温度T2",
+      "version": "1",
+      "event_date": "2026-03-25",
+      "reading_kind": "INITIAL",
+      "value": 31.4,
+      "verdict": "FAIL_EXPIRED",
+      "verdict_cn": "不合格·豁免过期",
+      "reasons": [
+        "OUT_OF_RANGE",
+        "EXEMPTION_EXPIRED"
+      ],
+      "reasons_cn": [
+        "测量超出基线限",
+        "豁免已过有效期"
+      ],
+      "deviation_direction": "HIGH",
+      "used_baseline_version": "1",
+      "baseline_tag": "温度T2@1",
+      "exemption_code": "EX-03",
+      "referenced_event": null,
+      "detail": "豁免 EX-03 有效期 2026-03-01~2026-03-20，2026-03-25 已过期"
+    },
+    {
+      "event_id": "E09",
+      "node": "N-04",
+      "item": "振动V4",
+      "version": "2",
+      "event_date": "2026-04-05",
+      "reading_kind": "INITIAL",
+      "value": 4.32,
+      "verdict": "PASS",
+      "verdict_cn": "合格",
+      "reasons": [
+        "IN_RANGE"
+      ],
+      "reasons_cn": [
+        "测量在限内"
+      ],
+      "deviation_direction": null,
+      "used_baseline_version": "2",
+      "baseline_tag": "振动V4@2",
+      "exemption_code": null,
+      "referenced_event": null,
+      "detail": "测量值 4.32 在基线限内"
+    },
+    {
+      "event_id": "E12",
+      "node": "N-03",
+      "item": "流量F3",
+      "version": "1",
+      "event_date": "2026-04-10",
+      "reading_kind": "INITIAL",
+      "value": 110.7,
+      "verdict": "EXEMPT",
+      "verdict_cn": "豁免通过",
+      "reasons": [
+        "OUT_OF_RANGE"
+      ],
+      "reasons_cn": [
+        "测量超出基线限"
+      ],
+      "deviation_direction": "HIGH",
+      "used_baseline_version": "2",
+      "baseline_tag": "流量F3@2（强制修订）",
+      "exemption_code": "EX-04",
+      "referenced_event": null,
+      "detail": "豁免 EX-04 有效：节点/测量项/方向均匹配，有效期内，第 2/2 次使用"
+    },
+    {
+      "event_id": "E13",
+      "node": "N-03",
+      "item": "流量F3",
+      "version": "1",
+      "event_date": "2026-04-15",
+      "reading_kind": "INITIAL",
+      "value": 110.8,
+      "verdict": "FAIL_EXHAUSTED",
+      "verdict_cn": "不合格·次数用尽",
+      "reasons": [
+        "OUT_OF_RANGE",
+        "EXEMPTION_EXHAUSTED"
+      ],
+      "reasons_cn": [
+        "测量超出基线限",
+        "豁免剩余次数为零"
+      ],
+      "deviation_direction": "HIGH",
+      "used_baseline_version": "2",
+      "baseline_tag": "流量F3@2（强制修订）",
+      "exemption_code": "EX-04",
+      "referenced_event": null,
+      "detail": "豁免 EX-04 次数上限 2，已使用 2 次"
+    },
+    {
+      "event_id": "E14",
+      "node": "N-03",
+      "item": "流量F3",
+      "version": "2",
+      "event_date": "2026-04-18",
+      "reading_kind": "UPDATE",
+      "value": 109.6,
+      "verdict": "FAIL_STALE_VERSION",
+      "verdict_cn": "不合格·版本过期",
+      "reasons": [
+        "OUT_OF_RANGE",
+        "EXEMPTION_VERSION_STALE"
+      ],
+      "reasons_cn": [
+        "测量超出基线限",
+        "豁免已用于更早版本，不得放过更新测量"
+      ],
+      "deviation_direction": "HIGH",
+      "used_baseline_version": "2",
+      "baseline_tag": "流量F3@2（强制修订）",
+      "exemption_code": "EX-04",
+      "referenced_event": null,
+      "detail": "豁免 EX-04 已用于版本 1，不得再放过更新版本 2"
+    }
+  ],
+  "exemption_ledger": [
+    {
+      "code": "EX-01",
+      "scope": {
+        "node": "N-01",
+        "item": "压力P1"
+      },
+      "direction": "HIGH",
+      "valid_from": "2026-03-01",
+      "valid_to": "2026-05-31",
+      "max_uses": 2,
+      "used_count": 2,
+      "covered": [
+        {
+          "node": "N-01",
+          "item": "压力P1",
+          "version": "1"
+        }
+      ],
+      "used_by_events": [
+        "E01",
+        "E06"
+      ]
+    },
+    {
+      "code": "EX-02",
+      "scope": {
+        "node": "N-01",
+        "item": "压力P1"
+      },
+      "direction": "LOW",
+      "valid_from": "2026-03-01",
+      "valid_to": "2026-05-31",
+      "max_uses": 1,
+      "used_count": 1,
+      "covered": [
+        {
+          "node": "N-01",
+          "item": "压力P1",
+          "version": "1"
+        }
+      ],
+      "used_by_events": [
+        "E05"
+      ]
+    },
+    {
+      "code": "EX-03",
+      "scope": {
+        "node": "N-02",
+        "item": "温度T2"
+      },
+      "direction": "HIGH",
+      "valid_from": "2026-03-01",
+      "valid_to": "2026-03-20",
+      "max_uses": 1,
+      "used_count": 1,
+      "covered": [
+        {
+          "node": "N-02",
+          "item": "温度T2",
+          "version": "1"
+        }
+      ],
+      "used_by_events": [
+        "E10"
+      ]
+    },
+    {
+      "code": "EX-04",
+      "scope": {
+        "node": "N-03",
+        "item": "流量F3"
+      },
+      "direction": "HIGH",
+      "valid_from": "2026-03-01",
+      "valid_to": "2026-05-31",
+      "max_uses": 2,
+      "used_count": 2,
+      "covered": [
+        {
+          "node": "N-03",
+          "item": "流量F3",
+          "version": "1"
+        }
+      ],
+      "used_by_events": [
+        "E08",
+        "E12"
+      ]
+    },
+    {
+      "code": "EX-05",
+      "scope": {
+        "node": "N-04",
+        "item": "振动V4"
+      },
+      "direction": "HIGH",
+      "valid_from": "2026-03-01",
+      "valid_to": "2026-05-31",
+      "max_uses": 1,
+      "used_count": 1,
+      "covered": [
+        {
+          "node": "N-04",
+          "item": "振动V4",
+          "version": "1"
+        }
+      ],
+      "used_by_events": [
+        "E16"
+      ]
+    },
+    {
+      "code": "EX-06",
+      "scope": {
+        "node": "N-02",
+        "item": "绝缘R5"
+      },
+      "direction": "LOW",
+      "valid_from": "2026-03-01",
+      "valid_to": "2026-05-31",
+      "max_uses": 1,
+      "used_count": 0,
+      "covered": [],
+      "used_by_events": []
+    }
+  ],
+  "checker_events": [
+    {
+      "event_id": "E01",
+      "verdict": "EXEMPT",
+      "reasons": [
+        "OUT_OF_RANGE"
+      ],
+      "direction": "HIGH",
+      "baseline_version": "1",
+      "exemption_code": "EX-01",
+      "detail": "独立核算：豁免有效，累计第 1 次"
+    },
+    {
+      "event_id": "E02",
+      "verdict": "EXEMPT",
+      "reasons": [
+        "REPEAT_REFERENCED",
+        "OUT_OF_RANGE"
+      ],
+      "direction": "HIGH",
+      "baseline_version": "1",
+      "exemption_code": "EX-01",
+      "detail": "独立核算：重复读沿用 E01，豁免不重复计数"
+    },
+    {
+      "event_id": "E08",
+      "verdict": "EXEMPT",
+      "reasons": [
+        "OUT_OF_RANGE"
+      ],
+      "direction": "HIGH",
+      "baseline_version": "2",
+      "exemption_code": "EX-04",
+      "detail": "独立核算：豁免有效，累计第 1 次"
+    },
+    {
+      "event_id": "E10",
+      "verdict": "EXEMPT",
+      "reasons": [
+        "OUT_OF_RANGE"
+      ],
+      "direction": "HIGH",
+      "baseline_version": "1",
+      "exemption_code": "EX-03",
+      "detail": "独立核算：豁免有效，累计第 1 次"
+    },
+    {
+      "event_id": "E03",
+      "verdict": "FAIL_STALE_VERSION",
+      "reasons": [
+        "OUT_OF_RANGE",
+        "EXEMPTION_VERSION_STALE"
+      ],
+      "direction": "HIGH",
+      "baseline_version": "1",
+      "exemption_code": "EX-01",
+      "detail": "独立核算：豁免已覆盖版本 1，更新版本 2 不得再用"
+    },
+    {
+      "event_id": "E15",
+      "verdict": "FAIL_SCOPE",
+      "reasons": [
+        "OUT_OF_RANGE",
+        "EXEMPTION_NODE_MISMATCH"
+      ],
+      "direction": "LOW",
+      "baseline_version": "1",
+      "exemption_code": "EX-06",
+      "detail": "独立核算：豁免节点不符"
+    },
+    {
+      "event_id": "E16",
+      "verdict": "EXEMPT",
+      "reasons": [
+        "OUT_OF_RANGE"
+      ],
+      "direction": "HIGH",
+      "baseline_version": "1",
+      "exemption_code": "EX-05",
+      "detail": "独立核算：豁免有效，累计第 1 次"
+    },
+    {
+      "event_id": "E04",
+      "verdict": "FAIL_DIRECTION",
+      "reasons": [
+        "OUT_OF_RANGE",
+        "EXEMPTION_DIRECTION_MISMATCH"
+      ],
+      "direction": "LOW",
+      "baseline_version": "1",
+      "exemption_code": "EX-01",
+      "detail": "独立核算：授权 HIGH 方向，实测 LOW 方向，方向错误"
+    },
+    {
+      "event_id": "E05",
+      "verdict": "EXEMPT",
+      "reasons": [
+        "OUT_OF_RANGE"
+      ],
+      "direction": "LOW",
+      "baseline_version": "1",
+      "exemption_code": "EX-02",
+      "detail": "独立核算：豁免有效，累计第 1 次"
+    },
+    {
+      "event_id": "E06",
+      "verdict": "EXEMPT",
+      "reasons": [
+        "OUT_OF_RANGE"
+      ],
+      "direction": "HIGH",
+      "baseline_version": "1",
+      "exemption_code": "EX-01",
+      "detail": "独立核算：豁免有效，累计第 2 次"
+    },
+    {
+      "event_id": "E07",
+      "verdict": "FAIL_EXHAUSTED",
+      "reasons": [
+        "OUT_OF_RANGE",
+        "EXEMPTION_EXHAUSTED"
+      ],
+      "direction": "HIGH",
+      "baseline_version": "1",
+      "exemption_code": "EX-01",
+      "detail": "独立核算：豁免 EX-01 次数已用尽"
+    },
+    {
+      "event_id": "E11",
+      "verdict": "FAIL_EXPIRED",
+      "reasons": [
+        "OUT_OF_RANGE",
+        "EXEMPTION_EXPIRED"
+      ],
+      "direction": "HIGH",
+      "baseline_version": "1",
+      "exemption_code": "EX-03",
+      "detail": "独立核算：豁免有效期已过"
+    },
+    {
+      "event_id": "E09",
+      "verdict": "PASS",
+      "reasons": [
+        "IN_RANGE"
+      ],
+      "direction": null,
+      "baseline_version": "2",
+      "exemption_code": null,
+      "detail": "独立核算：测量在限内"
+    },
+    {
+      "event_id": "E12",
+      "verdict": "EXEMPT",
+      "reasons": [
+        "OUT_OF_RANGE"
+      ],
+      "direction": "HIGH",
+      "baseline_version": "2",
+      "exemption_code": "EX-04",
+      "detail": "独立核算：豁免有效，累计第 2 次"
+    },
+    {
+      "event_id": "E13",
+      "verdict": "FAIL_EXHAUSTED",
+      "reasons": [
+        "OUT_OF_RANGE",
+        "EXEMPTION_EXHAUSTED"
+      ],
+      "direction": "HIGH",
+      "baseline_version": "2",
+      "exemption_code": "EX-04",
+      "detail": "独立核算：豁免 EX-04 次数已用尽"
+    },
+    {
+      "event_id": "E14",
+      "verdict": "FAIL_STALE_VERSION",
+      "reasons": [
+        "OUT_OF_RANGE",
+        "EXEMPTION_VERSION_STALE"
+      ],
+      "direction": "HIGH",
+      "baseline_version": "2",
+      "exemption_code": "EX-04",
+      "detail": "独立核算：豁免已覆盖版本 1，更新版本 2 不得再用"
+    }
+  ]
+}

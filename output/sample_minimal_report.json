@@ -1,0 +1,321 @@
+{
+  "dataset": "sample_minimal",
+  "generated_on": "2026-12-02",
+  "reconciliation": {
+    "matched": true,
+    "event_count": 6,
+    "mismatches": []
+  },
+  "nodes": [
+    {
+      "node": "N-A",
+      "group": "G-M1",
+      "conclusion": "FAIL",
+      "conclusion_cn": "节点不通过（存在失效测量）",
+      "items": [
+        {
+          "item": "压力P1",
+          "last_event_id": "M02",
+          "last_date": "2026-03-01",
+          "reading_kind": "INITIAL",
+          "version": "2",
+          "value": 11.0,
+          "verdict": "PASS",
+          "accepted": true,
+          "deviation_direction": null,
+          "baseline_tag": "压力P1@2",
+          "exemption_code": null,
+          "referenced_event": null
+        },
+        {
+          "item": "流量F3",
+          "last_event_id": "M05",
+          "last_date": "2026-03-12",
+          "reading_kind": "INITIAL",
+          "version": "1",
+          "value": 111.0,
+          "verdict": "EXEMPT",
+          "accepted": true,
+          "deviation_direction": "HIGH",
+          "baseline_tag": "流量F3@1",
+          "exemption_code": "MX-1",
+          "referenced_event": null
+        },
+        {
+          "item": "温度T2",
+          "last_event_id": "M04",
+          "last_date": "2026-04-05",
+          "reading_kind": "INITIAL",
+          "version": "2",
+          "value": 29.0,
+          "verdict": "FAIL_NO_EXEMPTION",
+          "accepted": false,
+          "deviation_direction": "HIGH",
+          "baseline_tag": "温度T2@2",
+          "exemption_code": null,
+          "referenced_event": null
+        }
+      ]
+    },
+    {
+      "node": "N-B",
+      "group": "G-M1",
+      "conclusion": "FAIL",
+      "conclusion_cn": "节点不通过（存在失效测量）",
+      "items": [
+        {
+          "item": "流量F3",
+          "last_event_id": "M06",
+          "last_date": "2026-03-13",
+          "reading_kind": "INITIAL",
+          "version": "1",
+          "value": 111.5,
+          "verdict": "FAIL_SCOPE",
+          "accepted": false,
+          "deviation_direction": "HIGH",
+          "baseline_tag": "流量F3@1",
+          "exemption_code": "MX-1",
+          "referenced_event": null
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "event_id": "M01",
+      "node": "N-A",
+      "item": "压力P1",
+      "version": "1",
+      "event_date": "2026-02-01",
+      "reading_kind": "INITIAL",
+      "value": 11.0,
+      "verdict": "FAIL_BASELINE",
+      "verdict_cn": "不合格·基线缺陷",
+      "reasons": [
+        "BASELINE_LIMIT_CONFLICT"
+      ],
+      "reasons_cn": [
+        "基线上限低于下限（上下限矛盾）"
+      ],
+      "deviation_direction": null,
+      "used_baseline_version": "1",
+      "baseline_tag": "基线上限低于下限（上下限矛盾）",
+      "exemption_code": null,
+      "referenced_event": null,
+      "detail": "基线 压力P1@1 上限 10.0 低于下限 12.0，上下限矛盾"
+    },
+    {
+      "event_id": "M02",
+      "node": "N-A",
+      "item": "压力P1",
+      "version": "2",
+      "event_date": "2026-03-01",
+      "reading_kind": "INITIAL",
+      "value": 11.0,
+      "verdict": "PASS",
+      "verdict_cn": "合格",
+      "reasons": [
+        "IN_RANGE"
+      ],
+      "reasons_cn": [
+        "测量在限内"
+      ],
+      "deviation_direction": null,
+      "used_baseline_version": "2",
+      "baseline_tag": "压力P1@2",
+      "exemption_code": null,
+      "referenced_event": null,
+      "detail": "测量值 11.0 在基线限内"
+    },
+    {
+      "event_id": "M03",
+      "node": "N-A",
+      "item": "温度T2",
+      "version": "1",
+      "event_date": "2026-03-10",
+      "reading_kind": "INITIAL",
+      "value": 29.0,
+      "verdict": "PASS",
+      "verdict_cn": "合格",
+      "reasons": [
+        "IN_RANGE"
+      ],
+      "reasons_cn": [
+        "测量在限内"
+      ],
+      "deviation_direction": null,
+      "used_baseline_version": "1",
+      "baseline_tag": "温度T2@1（锁定批准期内钉住）",
+      "exemption_code": null,
+      "referenced_event": null,
+      "detail": "测量值 29.0 在基线限内"
+    },
+    {
+      "event_id": "M05",
+      "node": "N-A",
+      "item": "流量F3",
+      "version": "1",
+      "event_date": "2026-03-12",
+      "reading_kind": "INITIAL",
+      "value": 111.0,
+      "verdict": "EXEMPT",
+      "verdict_cn": "豁免通过",
+      "reasons": [
+        "OUT_OF_RANGE"
+      ],
+      "reasons_cn": [
+        "测量超出基线限"
+      ],
+      "deviation_direction": "HIGH",
+      "used_baseline_version": "1",
+      "baseline_tag": "流量F3@1",
+      "exemption_code": "MX-1",
+      "referenced_event": null,
+      "detail": "豁免 MX-1 有效：节点/测量项/方向均匹配，有效期内，第 1/1 次使用"
+    },
+    {
+      "event_id": "M06",
+      "node": "N-B",
+      "item": "流量F3",
+      "version": "1",
+      "event_date": "2026-03-13",
+      "reading_kind": "INITIAL",
+      "value": 111.5,
+      "verdict": "FAIL_SCOPE",
+      "verdict_cn": "不合格·超授权范围",
+      "reasons": [
+        "OUT_OF_RANGE",
+        "EXEMPTION_NODE_MISMATCH"
+      ],
+      "reasons_cn": [
+        "测量超出基线限",
+        "豁免授权节点与本节点不符"
+      ],
+      "deviation_direction": "HIGH",
+      "used_baseline_version": "1",
+      "baseline_tag": "流量F3@1",
+      "exemption_code": "MX-1",
+      "referenced_event": null,
+      "detail": "豁免 MX-1 仅授权节点 N-A"
+    },
+    {
+      "event_id": "M04",
+      "node": "N-A",
+      "item": "温度T2",
+      "version": "2",
+      "event_date": "2026-04-05",
+      "reading_kind": "INITIAL",
+      "value": 29.0,
+      "verdict": "FAIL_NO_EXEMPTION",
+      "verdict_cn": "不合格·无豁免",
+      "reasons": [
+        "OUT_OF_RANGE",
+        "EXEMPTION_UNQUOTED"
+      ],
+      "reasons_cn": [
+        "测量超出基线限",
+        "超限但未引用任何豁免"
+      ],
+      "deviation_direction": "HIGH",
+      "used_baseline_version": "2",
+      "baseline_tag": "温度T2@2",
+      "exemption_code": null,
+      "referenced_event": null,
+      "detail": "测量值 29.0 超限且未引用豁免"
+    }
+  ],
+  "exemption_ledger": [
+    {
+      "code": "MX-1",
+      "scope": {
+        "node": "N-A",
+        "item": "流量F3"
+      },
+      "direction": "HIGH",
+      "valid_from": "2026-03-01",
+      "valid_to": "2026-05-31",
+      "max_uses": 1,
+      "used_count": 1,
+      "covered": [
+        {
+          "node": "N-A",
+          "item": "流量F3",
+          "version": "1"
+        }
+      ],
+      "used_by_events": [
+        "M05"
+      ]
+    }
+  ],
+  "checker_events": [
+    {
+      "event_id": "M01",
+      "verdict": "FAIL_BASELINE",
+      "reasons": [
+        "BASELINE_LIMIT_CONFLICT"
+      ],
+      "direction": null,
+      "baseline_version": "1",
+      "exemption_code": null,
+      "detail": "基线缺陷：基线 压力P1@1 上下限矛盾"
+    },
+    {
+      "event_id": "M02",
+      "verdict": "PASS",
+      "reasons": [
+        "IN_RANGE"
+      ],
+      "direction": null,
+      "baseline_version": "2",
+      "exemption_code": null,
+      "detail": "独立核算：测量在限内"
+    },
+    {
+      "event_id": "M03",
+      "verdict": "PASS",
+      "reasons": [
+        "IN_RANGE"
+      ],
+      "direction": null,
+      "baseline_version": "1",
+      "exemption_code": null,
+      "detail": "独立核算：测量在限内"
+    },
+    {
+      "event_id": "M05",
+      "verdict": "EXEMPT",
+      "reasons": [
+        "OUT_OF_RANGE"
+      ],
+      "direction": "HIGH",
+      "baseline_version": "1",
+      "exemption_code": "MX-1",
+      "detail": "独立核算：豁免有效，累计第 1 次"
+    },
+    {
+      "event_id": "M06",
+      "verdict": "FAIL_SCOPE",
+      "reasons": [
+        "OUT_OF_RANGE",
+        "EXEMPTION_NODE_MISMATCH"
+      ],
+      "direction": "HIGH",
+      "baseline_version": "1",
+      "exemption_code": "MX-1",
+      "detail": "独立核算：豁免节点不符"
+    },
+    {
+      "event_id": "M04",
+      "verdict": "FAIL_NO_EXEMPTION",
+      "reasons": [
+        "OUT_OF_RANGE",
+        "EXEMPTION_UNQUOTED"
+      ],
+      "direction": "HIGH",
+      "baseline_version": "2",
+      "exemption_code": null,
+      "detail": "独立核算：超限且无豁免引用"
+    }
+  ]
+}

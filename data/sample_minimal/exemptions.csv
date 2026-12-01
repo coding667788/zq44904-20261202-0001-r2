@@ -1,0 +1,2 @@
+code,node,item,direction,max_uses,valid_from,valid_to,note
+MX-1,N-A,流量F3,HIGH,1,2026-03-01,2026-05-31,仅授权 N-A：供 N-B 尝试引用以演示范围拒绝

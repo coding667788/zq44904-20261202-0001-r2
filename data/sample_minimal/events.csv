@@ -1,0 +1,7 @@
+event_id,node,item,version,event_date,reading_kind,value,exemption_code,referenced_event,note
+M01,N-A,压力P1,1,2026-02-01,INITIAL,11.0,,,上下限矛盾基线期：基线缺陷，无法判定
+M02,N-A,压力P1,2,2026-03-01,INITIAL,11.0,,,修复版本生效：在限内合格
+M03,N-A,温度T2,1,2026-03-10,INITIAL,29.0,,,钉住期内：保留 v1（上限30），29 在限内
+M04,N-A,温度T2,2,2026-04-05,INITIAL,29.0,,,钉住期结束：改用 v2（上限28），29 超限且无豁免
+M05,N-A,流量F3,1,2026-03-12,INITIAL,111.0,MX-1,,N-A 引用 MX-1：豁免通过（额度用尽）
+M06,N-B,流量F3,1,2026-03-13,INITIAL,111.5,MX-1,,N-B 引用同一豁免 MX-1：节点不符，超范围拒绝
